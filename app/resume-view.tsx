@@ -55,7 +55,7 @@ export function ResumeView({ profileId }: { profileId: ProfileId }) {
               </section>
               <section className="resume-section education" aria-labelledby="education">
                 <SectionTitle id="education" circled number="01">Education</SectionTitle>
-                {profile.education.map((education) => <div className="education-item" key={`${education.degree}-${education.institution}`}><h3>{education.degree}</h3><p>{education.institution} · {education.country}</p><p className="entry-date">{education.date}</p></div>)}
+                {profile.education.map((education) => <div className="education-item" key={`${education.degree}-${education.institution}`}><h3>{education.degree}</h3><p>{education.institution} · {education.country}</p>{education.note && <p>{education.note}</p>}<p className="entry-date">{education.date}</p></div>)}
                 {profile.courses.length > 0 && <div className="courses"><h3>Courses</h3>{profile.courses.map((course) => <p key={course.name}><span>{course.name}</span><a className="course-provider" href={course.provider.url} target="_blank" rel="noopener noreferrer" aria-label={`${course.provider.name} — ${course.name}`}>{course.provider.name} <Arrow /></a></p>)}</div>}
               </section>
               <section className="resume-section" aria-labelledby="experience">

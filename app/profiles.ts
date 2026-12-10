@@ -1,4 +1,4 @@
-export type ProfileId = "go" | "python" | "java" | "unity";
+export type ProfileId = "ai" | "go" | "python" | "java" | "unity";
 
 export type Experience = {
   company: string;
@@ -24,6 +24,7 @@ export type Education = {
   institution: string;
   country: string;
   date: string;
+  note?: string;
 };
 
 export type Profile = {
@@ -49,10 +50,11 @@ export const commonEducation: { tuDresden: Education; kfu: Education } = {
     degree: "M.Sc. Computational Modeling and Simulation",
     institution: "TU Dresden",
     country: "Germany",
-    date: "Oct 2023 — Sep 2026"
+    date: "Oct 2023 — Sep 2026",
+    note: "Thesis: Expanding the Endomersion Platform with 3D Annotations and Combining it with a 3D Live Copy of the Operating Room"
   },
   kfu: {
-    degree: "B.Sc. Computer Science",
+    degree: "B.Sc. Software Engineering",
     institution: "Kazan Federal University",
     country: "Russia",
     date: "Sep 2019 — Jun 2023"
@@ -74,18 +76,14 @@ export const commonExperience: { tuDresden: Experience; samsungKfu: Experience }
   tuDresden: {
     company: "TU Dresden",
     country: "Germany",
-    role: "Python / Go Backend Developer",
+    role: "Backend & AI Engineer · Part-time",
     date: "Oct 2024 — Present",
     details: [
-      "Development and maintenance of Python/Go backend services for a web application and internal integrations",
-      "Designing REST/gRPC APIs, implementing server-side business logic, working with FastAPI, SQLAlchemy, and PostgreSQL",
-      "Participation in the development of microservices architecture and event-driven communication via Kafka",
-      "Implementing background tasks, asynchronous data processing, and caching using Redis",
-      "Service containerization and deployment: Docker, Docker Compose, Docker Swarm",
-      "Configuring Kubernetes environments for running and managing services",
-      "Implementing observability: structured logging, Prometheus metrics, visualization in Grafana, tracing via Jaeger, and centralized log collection via Loki",
-      "Working on the stability, fault tolerance, and scalability of backend services",
-      "Maintenance of individual Vue.js frontend modules"
+      "Built an agentic RAG platform for materials-science literature: a Go service schedules GPU OCR (PostgreSQL, River queue, S3), and a LangGraph pipeline with human-in-the-loop review validates OCR output with a VLM and structures documents with an LLM.",
+      "Extracted materials, properties and experimental observations into a Neo4j knowledge graph; built hybrid retrieval in Qdrant (dense + BM25, weighted RRF) with Qwen3 reranking for source-grounded answers.",
+      "Co-developed a research data management backend: TypeScript/Node-RED, Clean Architecture, OpenAPI-first types, PostgreSQL, JWT.",
+      "Automated SharePoint Server provisioning (term store, taxonomy, lists) via PowerShell; developed Kadi4Mat plugins (Python, Flask, Pluggy) for anonymization, publishing scientific papers and displaying research data from SharePoint.",
+      "Docker Compose/Swarm deployment, GitLab CI and Testcontainers integration tests; observability with Langfuse, Prometheus and Grafana."
     ]
   },
   samsungKfu: {
@@ -101,6 +99,84 @@ export const commonExperience: { tuDresden: Experience; samsungKfu: Experience }
 };
 
 export const profiles: Record<ProfileId, Profile> = {
+  ai: {
+    label: "AI Engineer",
+    href: "/ai/",
+    icon: "ai",
+    accent: "#9D7BFF",
+    title: "AI / LLM",
+    edition: "AI / LLM SYSTEMS",
+    intro: "I build source-grounded systems powered by",
+    emphasis: "large language models",
+    description: "Agentic RAG, document AI and LLM pipelines on top of solid distributed backends. From GPU OCR scheduling and VLM validation to knowledge graphs, hybrid retrieval and observability — I build AI systems that are grounded, measurable and ready for production.",
+    experience: [
+      commonExperience.tuDresden
+    ],
+    projects: [
+    ],
+    technologies: [
+      "LangGraph",
+      "RAG (hybrid search, reranking)",
+      "AI agents",
+      "VLM / OCR document pipelines",
+      "Prompt engineering",
+      "Langfuse",
+      "vLLM",
+      "NVIDIA Triton",
+      "Quantization",
+      "Transformers",
+      "PyTorch",
+      "ONNX",
+      "Qdrant",
+      "Neo4j",
+      "PostgreSQL",
+      "FastAPI",
+      "gRPC",
+      "REST / OpenAPI",
+      "Kafka",
+      "Redis",
+      "Docker / Docker Swarm",
+      "Kubernetes",
+      "GitLab CI",
+      "Testcontainers",
+      "Prometheus",
+      "Grafana"
+    ],
+    languages: [
+      "Python",
+      "Go",
+      "TypeScript",
+      "SQL"
+    ],
+    courses: [
+      {
+        name: "Deep Learning",
+        provider: {
+          name: "Netology",
+          url: "https://netology.ru/programs/deep-learning"
+        }
+      },
+      {
+        name: "Computer Vision",
+        provider: {
+          name: "RobotDreams",
+          url: "https://robotdreams.cc/uk/course/318-computer-vision"
+        }
+      },
+      commonCourses.distributedComputing,
+      {
+        name: "Advanced Python",
+        provider: {
+          name: "VK · 2026",
+          url: "https://education.vk.company"
+        }
+      }
+    ],
+    education: [
+      commonEducation.tuDresden,
+      commonEducation.kfu
+    ]
+  },
   go: {
     label: "Go Developer",
     href: "/go/",
@@ -324,10 +400,22 @@ export const profiles: Record<ProfileId, Profile> = {
     description: "Mobile games, real-world AR and immersive VR. From game architecture and custom shaders to multiplayer, computer vision and publishing across platforms — I build the systems that make play possible.",
     experience: [
       {
+        company: "Rentgenkhirurg",
+        country: "Remote",
+        role: "Unity / XR Developer · Contract",
+        date: "Sep 2025 — Jan 2026",
+        details: [
+          "VR simulator for coronary surgery built with Meta XR SDK and Unity.",
+          "Developed shaders for the VR surgery simulator.",
+          "Built VR interaction with surgical instruments.",
+          "Implemented an MVP with procedure state branches and quality control of operations."
+        ]
+      },
+      {
         company: "Ludens / Woodrooms",
         country: "Russia",
-        role: "Middle Unity Developer · Project work",
-        date: "May 2023 — Jan 2026",
+        role: "Middle Unity Developer · Contract",
+        date: "May 2023 — Jun 2025",
         details: [
           "Developed and integrated a YOLOv7 model for object detection, exporting it to ONNX for Unity.",
           "Prototyped a real-world AR game using Niantic SDK.",
@@ -336,15 +424,14 @@ export const profiles: Record<ProfileId, Profile> = {
           "Developed game localization logic.",
           "Designed client-server interaction using C# Sockets and Mirror.",
           "Created quest logic and new-player tutorial systems.",
-          "Developed player geolocation and map zoning, enabling interaction with in-game entities similar to Pokémon Go.",
-          "Implemented VR experiences using Meta XR SDK."
+          "Developed player geolocation and map zoning, enabling interaction with in-game entities similar to Pokémon Go."
         ]
       },
       {
         company: "Taptics",
         country: "Russia",
         role: "Middle Unity Developer · Mobile",
-        date: "Sep 2021 — May 2023",
+        date: "Sep 2021 — Sep 2023",
         details: [
           "Designed scalable and maintainable game architecture using design patterns.",
           "Implemented Match-3, idler and roguelike mechanics.",
@@ -365,7 +452,7 @@ export const profiles: Record<ProfileId, Profile> = {
         role: "Junior Unity Web Developer",
         date: "Jun 2019 — Aug 2021",
         details: [
-          "Developed WebGL applications for gambling platforms.",
+          "Developed WebGL applications for online gaming platforms.",
           "Compressed textures and assets, reducing load times by 30%.",
           "Created Unity WebGL page templates with HTML and CSS.",
           "Implemented slot machine logic and quest systems.",
@@ -439,7 +526,7 @@ export const profiles: Record<ProfileId, Profile> = {
       "MessagePipe",
       "Yarn Spinner",
       ".NET Core",
-      "Mirror / Netcore",
+      "Mirror / Netcode",
       "C# Sockets",
       "ONNX",
       "Blender",

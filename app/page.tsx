@@ -1,6 +1,6 @@
 import { ResumeView } from "./resume-view";
-export { metadata } from "./go/page";
+export { metadata } from "./ai/page";
 
 export default function Home() {
-  return <ResumeView profileId="go" />;
+  return <ResumeView profileId="ai" />;
 }
