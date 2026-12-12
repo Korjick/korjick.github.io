@@ -79,7 +79,7 @@ export const commonExperience: { tuDresden: Experience; samsungKfu: Experience }
     role: "Backend & AI Engineer · Part-time",
     date: "Oct 2024 — Present",
     details: [
-      "Built an agentic RAG platform for materials-science literature: a Go service schedules GPU OCR (PostgreSQL, River queue, S3), and a LangGraph pipeline with human-in-the-loop review validates OCR output with a VLM and structures documents with an LLM.",
+      "Built an agentic RAG platform for materials-science literature: a Go service schedules GPU OCR (PostgreSQL, River queue, S3), and a LangGraph pipeline structures documents, describes tables and figures and extracts data with checks in code.",
       "Extracted materials, properties and experimental observations into a Neo4j knowledge graph; built hybrid retrieval in Qdrant (dense + BM25, weighted RRF) with Qwen3 reranking for source-grounded answers.",
       "Co-developed a research data management backend: TypeScript/Node-RED, Clean Architecture, OpenAPI-first types, PostgreSQL, JWT.",
       "Automated SharePoint Server provisioning (term store, taxonomy, lists) via PowerShell; developed Kadi4Mat plugins (Python, Flask, Pluggy) for anonymization, publishing scientific papers and displaying research data from SharePoint.",
@@ -108,7 +108,7 @@ export const profiles: Record<ProfileId, Profile> = {
     edition: "AI / LLM SYSTEMS",
     intro: "I build source-grounded systems powered by",
     emphasis: "large language models",
-    description: "Agentic RAG, document AI and LLM pipelines on top of solid distributed backends. From GPU OCR scheduling and VLM validation to knowledge graphs, hybrid retrieval and observability — I build AI systems that are grounded, measurable and ready for production.",
+    description: "Agentic RAG, document AI and LLM pipelines on top of solid distributed backends. From GPU OCR scheduling to knowledge graphs, hybrid retrieval and observability — I build AI systems that are grounded, measurable and ready for production.",
     experience: [
       commonExperience.tuDresden
     ],
